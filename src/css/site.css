@@ -1,0 +1,15 @@
+/* Tailwind looks for class names in src/ only */
+@import "tailwindcss" source("..");
+@import "tui386/tailwind";
+
+/* TUI386 removes list markers. Put them back on lists written in markdown,
+	which have no class, and leave TUI386's menus, tabs and so on alone. */
+@layer components {
+	.content ul:not([class]) {
+		list-style: "- ";
+	}
+	.content ol:not([class]) {
+		list-style: decimal;
+		padding-left: 32px;
+	}
+}

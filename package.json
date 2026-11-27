@@ -1,0 +1,17 @@
+{
+	"name": "benmclean.net",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"start": "eleventy --serve",
+		"build": "eleventy",
+		"lint": "node scripts/check-indent.mjs"
+	},
+	"devDependencies": {
+		"@11ty/eleventy": "3.1.8",
+		"@tailwindcss/postcss": "4.3.5",
+		"postcss": "8.5.33",
+		"tailwindcss": "4.3.5",
+		"tui386": "0.0.3"
+	}
+}

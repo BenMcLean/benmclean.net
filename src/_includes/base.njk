@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!--
+		Font: Px437 IBM EGA 8x14 by VileR
+		https://int10h.org/oldschool-pc-fonts/
+		Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+	-->
+	<title>{% if title and title != site.title %}{{ title }} - {% endif %}{{ site.title }}</title>
+	{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+	<link rel="stylesheet" href="/css/site.css">
+	<script>
+		// The light/dark toggle. This runs in <head> so a stored choice applies before
+		// the first paint. Until there is one, the screen follows data-theme on <html>
+		// if set, otherwise the system.
+		(() => {
+			const root = document.documentElement;
+			const initial = root.dataset.theme;
+			const prefersDark = matchMedia("(prefers-color-scheme: dark)");
+			let choice, toggle;
+			const isDark = () => choice || initial ? (choice || initial) === "dark" : prefersDark.matches;
+			function apply() {
+				// Storage can be unavailable, in which case the choice lasts for this page
+				try { choice = localStorage.getItem("theme") || choice; } catch {}
+				if (choice) root.dataset.theme = choice;
+				if (toggle) toggle.textContent = isDark() ? "Dark" : "Light";
+			}
+			apply();
+			prefersDark.addEventListener("change", apply);
+			addEventListener("pageshow", apply); // the back button can restore a stale page
+			document.addEventListener("DOMContentLoaded", () => {
+				toggle = document.getElementById("theme-toggle");
+				toggle.addEventListener("click", () => {
+					choice = isDark() ? "light" : "dark";
+					try { localStorage.setItem("theme", choice); } catch {}
+					apply();
+				});
+				toggle.hidden = false; // it is no use without scripting
+				apply();
+			});
+		})();
+	</script>
+</head>
+<body>
+	<header>
+		<nav class="tui386-navbar" aria-label="Main">
+			<a class="tui386-navbar-brand" href="/">{{ site.title }}</a>
+			{% for item in site.nav %}
+			<a href="{{ item.url }}"{% if item.url == page.url %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a>
+			{% endfor %}
+			<button type="button" id="theme-toggle" class="tui386-nav-link ml-auto cursor-pointer" title="Switch between light and dark" hidden></button>
+		</nav>
+	</header>
+
+	<main class="content mx-auto max-w-[768px] px-2">
+		{{ content | safe }}
+	</main>
+
+	<footer class="mx-auto mt-4 max-w-[768px] px-2">
+		<hr>
+		<p>Styled with <a href="https://github.com/BenMcLean/tui386">TUI386.CSS</a>.</p>
+	</footer>
+</body>
+</html>

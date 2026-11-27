@@ -1,0 +1,25 @@
+# Text files are LF in the repository and in every checkout, whatever core.autocrlf says
+* text=auto eol=lf
+
+# Windows batch files can misbehave with LF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Never converted
+*.avif binary
+*.gif binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.otf binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.mp3 binary
+*.mp4 binary
+*.ogg binary
+*.webm binary
+*.pdf binary
+*.zip binary
