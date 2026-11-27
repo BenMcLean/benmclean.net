@@ -12,4 +12,9 @@
 		list-style: decimal;
 		padding-left: 32px;
 	}
+	/* A button is two rows tall. Put the text after it on the lower row, so that
+		wrapped lines follow on without a gap. */
+	.content .tui386-btn {
+		vertical-align: bottom;
+	}
 }

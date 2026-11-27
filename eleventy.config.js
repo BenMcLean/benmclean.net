@@ -39,9 +39,13 @@ export default function (eleventyConfig) {
 	// Every page uses this layout unless its front matter says otherwise
 	eleventyConfig.addGlobalData("layout", "base.njk");
 
-	// Give markdown tables the TUI386 look
+	// Give markdown tables the TUI386 look, and make markdown links buttons
 	eleventyConfig.amendLibrary("md", (md) => {
 		md.renderer.rules.table_open = () => '<table class="tui386-table tui386-table-bordered">\n';
+		md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+			tokens[idx].attrJoin("class", "tui386-btn tui386-btn-bare");
+			return self.renderToken(tokens, idx, options);
+		};
 	});
 }
 
