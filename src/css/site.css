@@ -6,7 +6,7 @@
 	which have no class, and leave TUI386's menus, tabs and so on alone. */
 @layer components {
 	.content ul:not([class]) {
-		list-style: "- ";
+		list-style: "• ";
 	}
 	.content ol:not([class]) {
 		list-style: decimal;
