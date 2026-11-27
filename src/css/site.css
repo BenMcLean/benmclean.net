@@ -12,6 +12,18 @@
 		list-style: decimal;
 		padding-left: 32px;
 	}
+	/* A blank row above a banner, as on the TUI386 demo page */
+	.content h1.tui386-banner {
+		margin-top: 16px;
+	}
+	/* The bottom line of a quote's window follows its content, without a blank row.
+		A window inside it keeps what it needs to end on a whole row. */
+	.content blockquote.tui386-window > :last-child {
+		margin-bottom: 0;
+	}
+	.content blockquote.tui386-window > blockquote:last-child {
+		margin-bottom: 12px;
+	}
 	/* A button is two rows tall. Put the text after it on the lower row, so that
 		wrapped lines follow on without a gap. */
 	.content .tui386-btn {

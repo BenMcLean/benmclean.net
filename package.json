@@ -12,6 +12,6 @@
 		"@tailwindcss/postcss": "4.3.5",
 		"postcss": "8.5.33",
 		"tailwindcss": "4.3.5",
-		"tui386": "0.0.3"
+		"tui386": "~0.0.4"
 	}
 }

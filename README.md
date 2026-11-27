@@ -44,6 +44,16 @@ HTML block, or markdown takes over partway through it.
 
 Template syntax such as `{{ title }}` is not processed in markdown.
 
+A `#` heading is shown as a cyan banner.
+
+A quote is shown as a cyan window, and its first line is the window's title. A quote which starts with a
+list, or which is only one line, has no title.
+
+```markdown
+> Contact
+> - [Email](mailto:me@example.com)
+```
+
 The screen is blue, or black if the visitor's system is in dark mode. The toggle at the right of
 the menu bar switches between them, and the browser remembers the choice. To change what visitors
 see before they choose, add `data-theme="light"` (blue) or `data-theme="dark"` to `<html>` in

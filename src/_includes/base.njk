@@ -12,6 +12,10 @@
 	{% if description %}<meta name="description" content="{{ description }}">{% endif %}
 	<link rel="stylesheet" href="/css/site.css">
 	<script>
+		// Hides the page until the intro animation at the end of <body> takes over
+		document.documentElement.classList.add("tui386-boot");
+	</script>
+	<script>
 		// The light/dark toggle. This runs in <head> so a stored choice applies before
 		// the first paint. Until there is one, the screen follows data-theme on <html>
 		// if set, otherwise the system.
@@ -60,7 +64,10 @@
 
 	<footer class="mx-auto mt-4 max-w-[768px] px-2">
 		<hr>
-		<p>Styled with <a href="https://github.com/BenMcLean/tui386">TUI386.CSS</a>.</p>
+		<p>Styled with <a href="https://github.com/BenMcLean/tui386" target="_blank">TUI386.CSS</a>.</p>
 	</footer>
+
+	<script src="/js/tui386.js"></script>
+	<script>TUI386.boot();</script>
 </body>
 </html>
