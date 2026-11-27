@@ -2,7 +2,7 @@
 
 A static site built from markdown with [Eleventy](https://www.11ty.dev/), styled with
 [TUI386.CSS](https://github.com/BenMcLean/tui386) and [Tailwind CSS](https://tailwindcss.com/),
-and published to GitHub Pages.
+and published to [GitHub Pages](http://benmclean.github.io/benmclean.net).
 
 ## Preview
 
