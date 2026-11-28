@@ -1,11 +1,5 @@
 import { exec } from "node:child_process";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { HtmlBasePlugin } from "@11ty/eleventy";
-import tailwindcss from "@tailwindcss/postcss";
-import postcss from "postcss";
-
-const stylesheet = "src/css/site.css";
 
 // Makes the first line of a quote the title of its window. A quote which starts with
 // something else, such as a list, or which is only one line, gets no title.
@@ -32,17 +26,6 @@ function windowTitles({ tokens, Token }) {
 }
 
 export default function (eleventyConfig) {
-	// Compile Tailwind (and TUI386, which it imports) before each build, including
-	// rebuilds under --serve, so new utility classes show up as you write them.
-	const css = postcss([tailwindcss({ optimize: true })]);
-	eleventyConfig.on("eleventy.before", async ({ directories }) => {
-		const to = path.join(directories.output, "css/site.css");
-		const result = await css.process(await readFile(stylesheet, "utf8"), { from: stylesheet, to });
-		await mkdir(path.dirname(to), { recursive: true });
-		await writeFile(to, result.css);
-	});
-	eleventyConfig.addWatchTarget("src/css/");
-
 	// preview.cmd (Windows) sets this to open the browser once the server is listening
 	if (process.env.OPEN_BROWSER) {
 		eleventyConfig.setServerOptions({
@@ -56,8 +39,14 @@ export default function (eleventyConfig) {
 	// Files that are copied as they are. src/images/me.png is served at /images/me.png.
 	eleventyConfig.addPassthroughCopy("src/**/*.{avif,gif,ico,jpg,jpeg,png,svg,webp,pdf,txt}");
 
-	// TUI386's script, for the intro animation
-	eleventyConfig.addPassthroughCopy({ "node_modules/tui386/dist/tui386.min.js": "js/tui386.js" });
+	// The stylesheets: TUI386's, with the font it loads from ../fonts/, and the site's own.
+	// TUI386's script is for the intro animation.
+	eleventyConfig.addPassthroughCopy({
+		"node_modules/tui386/dist/tui386.min.css": "css/tui386.css",
+		"node_modules/tui386/fonts": "fonts",
+		"node_modules/tui386/dist/tui386.min.js": "js/tui386.js",
+		"src/css/site.css": "css/site.css",
+	});
 
 	// Lets links be written from the root (/about/) even if the site is served from
 	// a subfolder, as it is on github.io before the custom domain is set up.

@@ -1,10 +1,46 @@
-/* Tailwind looks for class names in src/ only */
-@import "tailwindcss" source("..");
-@import "tui386/tailwind";
-
-/* TUI386 removes list markers. Put them back on lists written in markdown,
-	which have no class, and leave TUI386's menus, tabs and so on alone. */
+/* This site's own styles, loaded after TUI386's. Its text grid has columns 8px wide
+	and rows 16px tall. */
 @layer components {
+	/* A column 96 columns wide, centered to the nearest column */
+	main,
+	footer {
+		max-width: 768px;
+		margin-left: round(down, max(0px, (100% - 768px) / 2), 8px);
+		padding-inline: 16px;
+	}
+	footer {
+		margin-top: 32px;
+	}
+	/* The light/dark toggle sits at the right of the menu bar */
+	#theme-toggle {
+		margin-left: auto;
+	}
+	/* Blocks side by side, or stacked on a narrow screen */
+	.columns {
+		column-gap: 32px;
+	}
+	@media (min-width: 768px) {
+		.columns {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* Pictures shrink to fit.
+		Off grid: a picture whose height isn't a multiple of 16px pushes what follows
+		off the rows. TUI386's source marks its own exceptions the same way. */
+	img,
+	video {
+		display: block;
+		max-width: 100%;
+		height: auto;
+	}
+	/* Keeps phones from enlarging text when turned sideways, which would break the grid */
+	html {
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+	}
+	/* TUI386 removes list markers. Put them back on lists written in markdown,
+		which have no class, and leave TUI386's menus, tabs and so on alone. */
 	.content ul:not([class]) {
 		list-style: "• ";
 	}
@@ -15,14 +51,6 @@
 	/* A blank row above a banner, as on the TUI386 demo page */
 	.content h1.tui386-banner {
 		margin-top: 16px;
-	}
-	/* The bottom line of a quote's window follows its content, without a blank row.
-		A window inside it keeps what it needs to end on a whole row. */
-	.content blockquote.tui386-window > :last-child {
-		margin-bottom: 0;
-	}
-	.content blockquote.tui386-window > blockquote:last-child {
-		margin-bottom: 12px;
 	}
 	/* A button is two rows tall. Put the text after it on the lower row, so that
 		wrapped lines follow on without a gap. */

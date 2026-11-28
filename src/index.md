@@ -7,12 +7,12 @@ I'm Benjamin McLean and this is my personal homepage. My hobbies include softwar
 > Contact
 > - Professional inquiries: [Email](mailto:mclean.ben@gmail.com) [LinkedIn](https://www.linkedin.com/in/benjamin-mclean/)
 > - Technical inquiries: [Email](mailto:mclean.ben@gmail.com) [GitHub](http://github.com/BenMcLean)
-> - Opinion & commentary: [YouTube](https://www.youtube.com/@MrBenMcLean) [X/Twitter](https://x.com/McLeanBen) [SubStack](https://benmclean.substack.com/)
+> - Opinion & commentary: [YouTube](https://www.youtube.com/@MrBenMcLean) [X/Twitter](https://x.com/McLeanBen) [Substack](https://benmclean.substack.com/)
 >
 > I lay politics aside when I'm on the clock or using LinkedIn. Still, I use my real name because a society where relatively mainstream political views must stay hidden behind a pseudonym just to stay employable is tyrannical.
 
 # Free & Open Source Software
-<div class="md:grid md:grid-cols-2 gap-x-4">
+<div class="columns">
 <div>
 
 ## Gaming
@@ -39,4 +39,5 @@ I'm Benjamin McLean and this is my personal homepage. My hobbies include softwar
 
 [TUI386.CSS](https://github.com/BenMcLean/tui386) styles web pages to look like late 1980s / early 1990s IBM PC compatible text mode.
 
+</div>
 </div>

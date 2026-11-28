@@ -9,9 +9,6 @@
 	},
 	"devDependencies": {
 		"@11ty/eleventy": "3.1.8",
-		"@tailwindcss/postcss": "4.3.5",
-		"postcss": "8.5.33",
-		"tailwindcss": "4.3.5",
-		"tui386": "~0.0.4"
+		"tui386": "~0.0.5"
 	}
 }

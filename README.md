@@ -1,7 +1,7 @@
 # [BenMcLean.net](https://benmclean.net/)
 
 A static site built from markdown with [Eleventy](https://www.11ty.dev/), styled with
-[TUI386.CSS](https://github.com/BenMcLean/tui386) and [Tailwind CSS](https://tailwindcss.com/),
+[TUI386.CSS](https://github.com/BenMcLean/tui386),
 and published to [GitHub Pages](http://benmclean.github.io/benmclean.net).
 
 ## Preview
@@ -38,9 +38,10 @@ description: Who I am.
 # About
 ```
 
-HTML works inside markdown, including TUI386's classes and Tailwind's utilities. One spacing unit
-is one column (8px) and two are one row, so `mb-2` is a blank line. Leave no blank lines inside an
-HTML block, or markdown takes over partway through it.
+HTML works inside markdown, including TUI386's classes and your own from `site.css`. Text sits on
+a grid of columns 8px wide and rows 16px tall, so size and space things in those steps. Wrap blocks
+in `<div class="columns">` to set them side by side on wide screens. A blank line ends an HTML
+block and markdown takes over, so keep them out of HTML you want left as it is.
 
 Template syntax such as `{{ title }}` is not processed in markdown.
 

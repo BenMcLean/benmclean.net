@@ -10,6 +10,7 @@
 	-->
 	<title>{% if title and title != site.title %}{{ title }} - {% endif %}{{ site.title }}</title>
 	{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+	<link rel="stylesheet" href="/css/tui386.css">
 	<link rel="stylesheet" href="/css/site.css">
 	<script>
 		// Hides the page until the intro animation at the end of <body> takes over
@@ -54,15 +55,15 @@
 			{% for item in site.nav %}
 			<a href="{{ item.url }}"{% if item.url == page.url %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a>
 			{% endfor %}
-			<button type="button" id="theme-toggle" class="tui386-nav-link ml-auto cursor-pointer" title="Switch between light and dark" hidden></button>
+			<button type="button" id="theme-toggle" class="tui386-nav-link" title="Switch between light and dark" hidden></button>
 		</nav>
 	</header>
 
-	<main class="content mx-auto max-w-[768px] px-2">
+	<main class="content">
 		{{ content | safe }}
 	</main>
 
-	<footer class="mx-auto mt-4 max-w-[768px] px-2">
+	<footer>
 		<hr>
 		<p>Styled with <a href="https://github.com/BenMcLean/tui386" target="_blank">TUI386.CSS</a>.</p>
 	</footer>
