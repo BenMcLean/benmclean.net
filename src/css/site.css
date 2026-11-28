@@ -1,15 +1,13 @@
 /* This site's own styles, loaded after TUI386's. Its text grid has columns 8px wide
 	and rows 16px tall. */
 @layer components {
-	/* A column 96 columns wide, centered to the nearest column */
+	/* A column up to 144 columns wide, as in TUI386's demo, centered to the nearest
+		column */
 	main,
 	footer {
-		max-width: 768px;
-		margin-left: round(down, max(0px, (100% - 768px) / 2), 8px);
+		max-width: 1152px;
+		margin-left: round(down, max(0px, (100% - 1152px) / 2), 8px);
 		padding-inline: 16px;
-	}
-	footer {
-		margin-top: 32px;
 	}
 	/* The light/dark toggle sits at the right of the menu bar */
 	#theme-toggle {
@@ -22,7 +20,8 @@
 	@media (min-width: 768px) {
 		.columns {
 			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			/* each a whole number of columns wide */
+			grid-template-columns: repeat(2, round(down, (100% - 32px) / 2, 8px));
 		}
 	}
 	/* Pictures shrink to fit.
