@@ -8,7 +8,7 @@
 		"lint": "node scripts/check-indent.mjs"
 	},
 	"devDependencies": {
-		"@11ty/eleventy": "3.1.8",
+		"@11ty/eleventy": "3.2.0",
 		"tui386": "~0.0.6"
 	}
 }
